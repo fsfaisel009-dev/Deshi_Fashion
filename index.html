@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Deshi Fashion | Premium Clothing - Chattogram</title>
+  <!-- Tailwind + Font Awesome + Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.2);
+    }
+    .hero-bg {
+      background-image: linear-gradient(to right, rgba(234, 88, 12, 0.85), rgba(220, 38, 38, 0.85));
+      background-size: cover;
+      background-position: center;
+    }
+    .toast {
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- ====================== STICKY NAVBAR ====================== -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="flex items-center justify-between py-3">
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <i class="fas fa-tshirt text-orange-600 text-2xl"></i>
+          <div>
+            <h1 class="text-xl md:text-2xl font-extrabold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">Deshi Fashion</h1>
+            <p class="text-xs text-gray-500 hidden md:block">Chattogram's Style Hub</p>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8 font-medium">
+          <a href="#home" class="text-gray-700 hover:text-orange-600 transition">Home</a>
+          <a href="#products" class="text-gray-700 hover:text-orange-600 transition">Products</a>
+          <a href="#contact" class="text-gray-700 hover:text-orange-600 transition">Contact</a>
+        </div>
+
+        <!-- Right: Language + Cart -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1 bg-gray-100 rounded-full p-0.5">
+            <button id="langBn" class="lang-btn px-3 py-1 rounded-full text-xs font-semibold transition bg-orange-600 text-white">বাং</button>
+            <button id="langEn" class="lang-btn px-3 py-1 rounded-full text-xs font-semibold transition text-gray-700 hover:bg-gray-200">Eng</button>
+          </div>
+          <div class="relative cursor-pointer" id="cartIcon">
+            <div class="bg-orange-50 p-2 rounded-full hover:bg-orange-100 transition">
+              <i class="fas fa-shopping-bag text-orange-600 text-lg"></i>
+            </div>
+            <span id="cartCount" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-md">0</span>
+          </div>
+          <button id="mobileMenuBtn" class="md:hidden text-gray-700 focus:outline-none">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="md:hidden hidden flex-col pb-4 space-y-2 border-t border-gray-100">
+        <a href="#home" class="block py-2 text-gray-700 hover:text-orange-600 transition">Home</a>
+        <a href="#products" class="block py-2 text-gray-700 hover:text-orange-600 transition">Products</a>
+        <a href="#contact" class="block py-2 text-gray-700 hover:text-orange-600 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====================== HERO SECTION ====================== -->
+  <section id="home" class="hero-bg text-white py-24 md:py-32 relative">
+    <div class="absolute inset-0 bg-black/20 z-0"></div>
+    <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+      <span class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-semibold mb-4" data-i18n="heroBadge">✨ চট্টগ্রামের বিশ্বস্ত ফ্যামিলি স্টোর</span>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg" data-i18n="heroTitle">Deshi Fashion</h1>
+      <p class="text-xl md:text-3xl mt-4 font-light" data-i18n="heroSub">Chattogram's No.1 Fashion Hub</p>
+      <div class="h-1 w-24 bg-amber-300 mx-auto my-5 rounded-full"></div>
+      <p class="text-lg md:text-2xl max-w-2xl mx-auto" data-i18n="heroDesc">সুন্দর পোশাক, সাশ্রয়ী মূল্যে | Premium Quality, Affordable Price</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-5">
+        <!-- Both buttons now have same hover effect: white background + orange text -->
+        <a href="#products" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-bold shadow-xl hover:bg-white hover:text-orange-600 transition-all hover:scale-105 inline-flex items-center gap-2" data-i18n="heroBtn1">কালেকশন দেখুন</a>
+        <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-orange-600 transition-all hover:scale-105 inline-flex items-center gap-2" data-i18n="heroBtn2">অর্ডার করুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== PRODUCTS SECTION ====================== -->
+  <section id="products" class="py-20 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800" data-i18n="productsTitle">🔥 বেস্ট সেলার কালেকশন</h2>
+        <p class="text-gray-500 mt-2" data-i18n="productsSub">হাতের নাগালে আধুনিক ফ্যাশন</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ====================== CONTACT SECTION ====================== -->
+  <section id="contact" class="py-20 bg-gradient-to-r from-orange-600 to-red-600 text-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold" data-i18n="contactTitle">যোগাযোগ করুন</h2>
+        <p class="text-orange-100 text-lg mt-2" data-i18n="contactSub">অর্ডার করতে নিচের ফর্ম পূরণ করুন, আমরা ২৪ ঘন্টার মধ্যে যোগাযোগ করবো</p>
+      </div>
+      <form id="contactForm" class="bg-white/10 backdrop-blur-sm p-6 md:p-8 rounded-3xl shadow-xl max-w-2xl mx-auto border border-white/20">
+        <div class="mb-5">
+          <label class="block font-medium mb-2"><i class="fas fa-user"></i> <span data-i18n="formName">আপনার নাম</span></label>
+          <input type="text" id="nameInput" placeholder="মো: রহিম উদ্দিন" autocomplete="name" class="w-full p-4 rounded-xl text-gray-800 focus:ring-2 focus:ring-orange-400 outline-none">
+        </div>
+        <div class="mb-5">
+          <label class="block font-medium mb-2"><i class="fas fa-phone-alt"></i> <span data-i18n="formPhone">মোবাইল নম্বর</span></label>
+          <input type="tel" id="phoneInput" placeholder="018XXXXXXXX" autocomplete="tel" class="w-full p-4 rounded-xl text-gray-800 focus:ring-2 focus:ring-orange-400 outline-none">
+        </div>
+        <div class="mb-6">
+          <label class="block font-medium mb-2"><i class="fas fa-comment-dots"></i> <span data-i18n="formMessage">পণ্যের বিবরণ / আপনার চাহিদা</span></label>
+          <textarea id="messageInput" rows="4" placeholder="যেমন: মেনস শার্ট - কালো রং, M সাইজ..." class="w-full p-4 rounded-xl text-gray-800 focus:ring-2 focus:ring-orange-400 outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-white text-orange-700 font-extrabold py-4 rounded-xl text-xl hover:scale-[1.02] transition-all shadow-lg flex items-center justify-center gap-3">
+          <i class="fab fa-whatsapp"></i> <span data-i18n="formBtn">অর্ডার কনফার্ম করুন</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="bg-gray-900 text-gray-300 py-8 text-center border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex gap-6 text-2xl">
+        <a href="#" class="hover:text-orange-500"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-orange-500"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-orange-500"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p class="text-sm">© 2026 Deshi Fashion • চট্টগ্রাম, বাংলাদেশ | শপ: চকবাজার, চট্টগ্রাম</p>
+      <p class="text-xs text-gray-500">✨ স্টাইল, কনফিডেন্স, ঐতিহ্য ✨</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-xl z-50 hidden text-sm font-medium flex items-center gap-2 backdrop-blur-sm"></div>
+
+  <!-- Cart Modal (properly styled) -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="closeCartModal"></div>
+    <div class="relative bg-white w-full max-w-md rounded-2xl shadow-2xl mx-4 overflow-hidden z-50">
+      <div class="bg-orange-600 text-white px-5 py-4 flex justify-between items-center">
+        <h3 class="text-xl font-bold flex items-center gap-2"><i class="fas fa-shopping-cart"></i> <span data-i18n="cartTitle">আপনার ব্যাগ</span></h3>
+        <button id="closeCartModalBtn" class="text-white text-2xl">&times;</button>
+      </div>
+      <div id="cartItemsList" class="max-h-80 overflow-y-auto p-5 space-y-3"></div>
+      <div class="border-t p-4 bg-gray-50 flex justify-between items-center font-bold text-lg">
+        <span data-i18n="cartTotal">মোট:</span>
+        <span id="cartTotalPrice" class="text-orange-600">৳ ০</span>
+      </div>
+      <div class="p-4 flex gap-3">
+        <button id="clearCartBtn" class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-xl hover:bg-gray-300 transition"><i class="fas fa-trash-alt"></i> <span data-i18n="cartClear">ক্লিয়ার</span></button>
+        <button id="checkoutBtn" class="flex-1 bg-orange-600 text-white py-2 rounded-xl hover:bg-orange-700 transition"><i class="fas fa-check-circle"></i> <span data-i18n="cartCheckout">অর্ডার করুন</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====================== PRODUCT DATA ======================
+    const products = [
+      { id: 1, nameBn: "সানসেট ভিউ", nameEn: "sunset view", price: 199, img: "https://picsum.photos/id/28/400/400", descBn: "সুন্দর সূর্যাস্তের দৃশ্য", descEn: "Beautiful sunset view" },
+      { id: 2, nameBn: "স্লিম ফিট জিন্স", nameEn: "Slim Fit Jeans", price: 1299, img: "https://picsum.photos/id/26/400/400", descBn: "ট্রেন্ডি স্ট্রেচ ডেনিম", descEn: "Trendy stretch denim" },
+      { id: 3, nameBn: "লেডিস থ্রি পিস", nameEn: "Ladies Three Piece", price: 1899, img: "https://picsum.photos/id/29/400/400", descBn: "আধুনিক ডিজাইন, প্রিমিয়াম কাপড়", descEn: "Modern design, premium fabric" },
+      { id: 4, nameBn: "এলিগ্যান্ট শাল", nameEn: "Elegant Shawl", price: 499, img: "https://picsum.photos/id/30/400/400", descBn: "নরম ও হালকা", descEn: "Soft & lightweight" },
+      { id: 5, nameBn: "পোলো টি-শার্ট", nameEn: "Polo T-Shirt", price: 599, img: "https://picsum.photos/id/22/400/400", descBn: "ক্যাজুয়াল লুক, উচ্চ মানের", descEn: "Casual look, high quality" },
+      { id: 6, nameBn: "কার্গো প্যান্ট", nameEn: "Cargo Pant", price: 1099, img: "https://picsum.photos/id/24/400/400", descBn: "মাল্টি পকেট, ট্রেন্ডি", descEn: "Multi-pocket, trendy" },
+      { id: 7, nameBn: "শাড়ি কালেকশন", nameEn: "Saree Collection", price: 2499, img: "https://picsum.photos/id/27/400/400", descBn: "বিশেষ অনুষ্ঠানের জন্য", descEn: "For special occasions" },
+      { id: 8, nameBn: "হুডি সোয়েটশার্ট", nameEn: "Hoodie Sweatshirt", price: 1499, img: "https://picsum.photos/id/25/400/400", descBn: "উষ্ণ ও আরামদায়ক", descEn: "Warm & cozy" }
+    ];
+
+    let cart = [];
+    let currentLang = 'bn';
+
+    // DOM elements
+    const productsGrid = document.getElementById('productsGrid');
+    const cartCountSpan = document.getElementById('cartCount');
+    const cartIcon = document.getElementById('cartIcon');
+    const toastDiv = document.getElementById('toast');
+    const cartModal = document.getElementById('cartModal');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const cartTotalPriceSpan = document.getElementById('cartTotalPrice');
+    const closeCartModalBtn = document.getElementById('closeCartModalBtn');
+    const closeCartModalOverlay = document.getElementById('closeCartModal');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    // Helper: show toast
+    function showToast(msg, type = 'success') {
+      toastDiv.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${msg}`;
+      toastDiv.classList.remove('hidden');
+      toastDiv.classList.add('toast');
+      setTimeout(() => toastDiv.classList.add('hidden'), 2500);
+    }
+
+    // Update cart badge & localStorage
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountSpan.innerText = totalItems;
+      localStorage.setItem('deshiCart', JSON.stringify(cart));
+    }
+
+    // Add to cart
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) existing.quantity += 1;
+      else cart.push({ id: productId, quantity: 1 });
+      updateCartUI();
+      const product = products.find(p => p.id === productId);
+      const productName = currentLang === 'bn' ? product.nameBn : product.nameEn;
+      showToast(`${productName} ${currentLang === 'bn' ? 'কার্টে যোগ হয়েছে' : 'added to cart'}`, 'success');
+    }
+
+    // Render products grid
+    function renderProducts() {
+      if (!productsGrid) return;
+      let html = '';
+      products.forEach(product => {
+        const name = currentLang === 'bn' ? product.nameBn : product.nameEn;
+        const desc = currentLang === 'bn' ? product.descBn : product.descEn;
+        html += `
+          <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg flex flex-col">
+            <img src="${product.img}" alt="${name}" class="w-full h-48 object-cover" loading="lazy" width="300" height="300">
+            <div class="p-4 flex flex-col flex-grow">
+              <h3 class="font-bold text-lg">${name}</h3>
+              <p class="text-gray-500 text-sm mt-1">${desc}</p>
+              <div class="mt-2 flex items-center justify-between">
+                <span class="text-orange-600 font-bold text-xl">৳ ${product.price}</span>
+                <button class="add-to-cart bg-orange-600 hover:bg-orange-700 text-white text-sm px-3 py-2 rounded-full transition-all flex items-center gap-1" data-id="${product.id}">
+                  <i class="fas fa-cart-plus"></i> <span>${currentLang === 'bn' ? 'অ্যাড' : 'Add'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      productsGrid.innerHTML = html;
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          addToCart(id);
+        });
+      });
+    }
+
+    // Cart modal functions
+    function renderCartModalContent() {
+      if (!cartItemsList) return;
+      if (cart.length === 0) {
+        cartItemsList.innerHTML = `<div class="text-center py-8 text-gray-400 flex flex-col items-center gap-2"><i class="fas fa-bag-shopping text-4xl"></i><p>${currentLang === 'bn' ? 'কার্ট খালি' : 'Cart is empty'}</p></div>`;
+        cartTotalPriceSpan.innerText = '৳ ০';
+        return;
+      }
+      let total = 0;
+      let itemsHtml = '';
+      cart.forEach((item, idx) => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return;
+        const name = currentLang === 'bn' ? product.nameBn : product.nameEn;
+        const subtotal = product.price * item.quantity;
+        total += subtotal;
+        itemsHtml += `
+          <div class="flex justify-between items-center border-b pb-2 mb-2">
+            <div><span class="font-semibold">${name}</span><span class="text-gray-500 text-sm ml-2">x ${item.quantity}</span></div>
+            <div class="flex items-center gap-2">
+              <span class="text-orange-600">৳ ${subtotal}</span>
+              <button class="remove-cart-item text-red-500 hover:bg-red-50 p-1 rounded" data-index="${idx}"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+        `;
+      });
+      cartItemsList.innerHTML = itemsHtml;
+      cartTotalPriceSpan.innerText = `৳ ${total}`;
+      document.querySelectorAll('.remove-cart-item').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const index = parseInt(btn.getAttribute('data-index'));
+          if (!isNaN(index)) {
+            cart.splice(index, 1);
+            updateCartUI();
+            renderCartModalContent();
+            showToast(currentLang === 'bn' ? 'পণ্য সরানো হয়েছে' : 'Item removed', 'info');
+          }
+        });
+      });
+    }
+
+    function openCartModal() {
+      renderCartModalContent();
+      cartModal.classList.remove('hidden');
+      cartModal.classList.add('flex');
+    }
+    function closeCartModalFunc() {
+      cartModal.classList.add('hidden');
+      cartModal.classList.remove('flex');
+    }
+    function clearCart() {
+      if (cart.length === 0) {
+        showToast(currentLang === 'bn' ? 'কার্ট ইতিমধ্যে খালি' : 'Cart is already empty', 'info');
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      renderCartModalContent();
+      showToast(currentLang === 'bn' ? 'কার্ট খালি করা হয়েছে' : 'Cart cleared', 'success');
+    }
+    function checkout() {
+      if (cart.length === 0) {
+        showToast(currentLang === 'bn' ? 'অর্ডার করতে কার্টে পণ্য যুক্ত করুন' : 'Add items to cart first', 'error');
+        return;
+      }
+      const total = cart.reduce((sum, item) => {
+        const p = products.find(prod => prod.id === item.id);
+        return sum + (p ? p.price * item.quantity : 0);
+      }, 0);
+      showToast(currentLang === 'bn' ? `🎉 অর্ডার গ্রহণ করা হয়েছে! মোট ${cart.reduce((s,i)=>s+i.quantity,0)} টি আইটেম | মূল্য: ৳${total}` : `🎉 Order placed! Total: ৳${total}`, 'success');
+      cart = [];
+      updateCartUI();
+      renderCartModalContent();
+      closeCartModalFunc();
+    }
+
+    // Language switching
+    const translations = {
+      heroBadge: { bn: "✨ চট্টগ্রামের বিশ্বস্ত ফ্যামিলি স্টোর", en: "✨ Chattogram's Trusted Family Store" },
+      heroTitle: { bn: "Deshi Fashion", en: "Deshi Fashion" },
+      heroSub: { bn: "Chattogram's No.1 Fashion Hub", en: "Chattogram's No.1 Fashion Hub" },
+      heroDesc: { bn: "সুন্দর পোশাক, সাশ্রয়ী মূল্যে | Premium Quality, Affordable Price", en: "Beautiful attire, affordable price | Premium Quality, Affordable Price" },
+      heroBtn1: { bn: "কালেকশন দেখুন", en: "View Collection" },
+      heroBtn2: { bn: "অর্ডার করুন", en: "Order Now" },
+      productsTitle: { bn: "🔥 বেস্ট সেলার কালেকশন", en: "🔥 Best Seller Collection" },
+      productsSub: { bn: "হাতের নাগালে আধুনিক ফ্যাশন", en: "Modern fashion at your fingertips" },
+      contactTitle: { bn: "যোগাযোগ করুন", en: "Contact Us" },
+      contactSub: { bn: "অর্ডার করতে নিচের ফর্ম পূরণ করুন, আমরা ২৪ ঘন্টার মধ্যে যোগাযোগ করবো", en: "Fill the form to place your order, we will contact you within 24 hours" },
+      formName: { bn: "আপনার নাম", en: "Your Name" },
+      formPhone: { bn: "মোবাইল নম্বর", en: "Mobile Number" },
+      formMessage: { bn: "পণ্যের বিবরণ / আপনার চাহিদা", en: "Product Details / Your Requirements" },
+      formBtn: { bn: "অর্ডার কনফার্ম করুন", en: "Confirm Order" },
+      cartTitle: { bn: "আপনার ব্যাগ", en: "Your Bag" },
+      cartTotal: { bn: "মোট:", en: "Total:" },
+      cartClear: { bn: "ক্লিয়ার", en: "Clear" },
+      cartCheckout: { bn: "অর্ডার করুন", en: "Checkout" }
+    };
+
+    function switchLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[key] && translations[key][lang]) el.innerText = translations[key][lang];
+      });
+      // Update placeholders
+      const nameInput = document.getElementById('nameInput');
+      const phoneInput = document.getElementById('phoneInput');
+      const messageInput = document.getElementById('messageInput');
+      if (lang === 'bn') {
+        nameInput.placeholder = 'মো: রহিম উদ্দিন';
+        phoneInput.placeholder = '018XXXXXXXX';
+        messageInput.placeholder = 'যেমন: মেনস শার্ট - কালো রং, M সাইজ...';
+      } else {
+        nameInput.placeholder = 'e.g. Rahim Uddin';
+        phoneInput.placeholder = '018XXXXXXXX';
+        messageInput.placeholder = 'e.g. Men\'s shirt - Black, size M...';
+      }
+      renderProducts();
+      // Update language button styles
+      document.getElementById('langBn').classList.toggle('bg-orange-600', lang === 'bn');
+      document.getElementById('langBn').classList.toggle('text-white', lang === 'bn');
+      document.getElementById('langEn').classList.toggle('bg-orange-600', lang === 'en');
+      document.getElementById('langEn').classList.toggle('text-white', lang === 'en');
+      if (cartModal && cartModal.classList.contains('flex')) renderCartModalContent();
+    }
+
+    // Contact form submission
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const message = document.getElementById('messageInput').value.trim();
+      if (!name || !phone || !message) {
+        showToast(currentLang === 'bn' ? 'দয়া করে সব তথ্য পূরণ করুন' : 'Please fill all fields', 'error');
+        return;
+      }
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        showToast(currentLang === 'bn' ? 'সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)' : 'Enter a valid mobile number', 'error');
+        return;
+      }
+      showToast(currentLang === 'bn' ? `ধন্যবাদ ${name}! আপনার অর্ডার প্রক্রিয়াধীন, কল ব্যাক দিবে` : `Thank you ${name}! Your order is being processed, we will call you back`, 'success');
+      contactForm.reset();
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const targetElem = document.querySelector(targetId);
+        if (targetElem) {
+          e.preventDefault();
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+        }
+      });
+    });
+
+    // Load cart from localStorage
+    const savedCart = localStorage.getItem('deshiCart');
+    if (savedCart) {
+      try { cart = JSON.parse(savedCart); } catch(e) { cart = []; }
+      updateCartUI();
+    }
+    renderProducts();
+    switchLanguage('bn');
+
+    // Event listeners for cart modal
+    cartIcon.addEventListener('click', openCartModal);
+    if (closeCartModalBtn) closeCartModalBtn.addEventListener('click', closeCartModalFunc);
+    if (closeCartModalOverlay) closeCartModalOverlay.addEventListener('click', closeCartModalFunc);
+    if (clearCartBtn) clearCartBtn.addEventListener('click', clearCart);
+    if (checkoutBtn) checkoutBtn.addEventListener('click', checkout);
+
+    // Language buttons
+    document.getElementById('langBn').addEventListener('click', () => switchLanguage('bn'));
+    document.getElementById('langEn').addEventListener('click', () => switchLanguage('en'));
+  </script>
+</body>
+</html>
